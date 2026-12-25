@@ -72,7 +72,7 @@
   .qtext{direction:ltr;text-align:left;font-size:17px;font-weight:600;line-height:1.55;margin:0 0 18px;
     overflow-wrap:break-word}
   .opts{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
-  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:start;cursor:pointer;
+  .opt{display:flex;direction:ltr;align-items:flex-start;gap:11px;width:100%;text-align:start;cursor:pointer;
     padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);
     min-height:54px;transition:background .15s,border-color .15s}
   .opt:hover:not(.locked){background:#1e242d;border-color:rgba(244,242,238,.28)}
@@ -355,7 +355,7 @@
     html += '<div class="facts">' +
               '<div class="fact ok"><div class="v">' + t.ok + '</div><div class="l">صح</div></div>' +
               '<div class="fact no"><div class="v">' + t.no + '</div><div class="l">غلط</div></div>' +
-              '<div class="fact"><div class="v">' + total + '</div><div class="l">من ' + total + '</div></div>' +
+              '<div class="fact"><div class="v">' + total + '</div><div class="l">عدد الأسئلة</div></div>' +
             '</div>';
 
     html += '<div class="actions">' +
@@ -373,7 +373,7 @@
         var pos = state.indices.indexOf(qi) + 1;
         html += '<li class="ritem">' +
                   '<div class="rhead"><span class="qnum">' + (q.n !== null ? 'سؤال ' + q.n : 'سؤال ' + pos) + '</span>' +
-                  '<span class="rpos">موضعه ' + pos + ' من ' + total + '</span></div>' +
+                  '<span class="rpos">ترتيبه ' + pos + ' من ' + total + '</span></div>' +
                   '<p class="rq">' + esc(q.q) + '</p>' +
                   '<p class="rline"><span class="rtag rwrong">إجابتك: ' + L[a.picked] + '</span>' +
                   '<span class="rtext">' + esc(q.opts[a.picked]) + '</span></p>' +
